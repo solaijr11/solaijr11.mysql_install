@@ -1,0 +1,23 @@
+- name: Update apt cache
+  apt:
+    update_cache: yes
+
+- name: Install MySQL server
+  apt:
+    name: mysql-server
+    state: present
+
+- name: Ensure MySQL service is started and enabled
+  service:
+    name: mysql
+    state: started
+    enabled: yes
+
+- name: Verify MySQL service status
+  command: systemctl is-active mysql
+  register: mysql_status
+  changed_when: false
+
+- name: Print MySQL service status
+  debug:
+    msg: "MySQL service is {{ mysql_status.stdout }}"
